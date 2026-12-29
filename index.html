@@ -1,11 +1,51 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10111b"><title>Centre de demandes — Discord</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><a class="brand" href="index.html"><span class="logo">D</span> Centre communautaire</a><nav><a class="active" href="index.html">Envoyer une demande</a><a href="staff.html">Notre staff</a><a href="panel.html">Panel staff</a></nav></header>
-<main class="wrap"><section class="hero"><span class="eyebrow">ESPACE COMMUNAUTAIRE</span><h1>Une idée ? Un problème ?<br><span>On t'écoute.</span></h1><p>Envoie une suggestion ou signale un bug ou un joueur. Notre équipe examinera ta demande.</p></section>
-<section class="card"><div class="card-head"><div><span class="eyebrow">FORMULAIRE</span><h2>Créer une demande</h2></div><span class="pill">✦ Ouvert à tous</span></div>
-<form id="request-form"><div class="grid"><label>Ton e-mail ou pseudo<input name="contact" required maxlength="120" placeholder="Ex. : DiscordUser ou mail@exemple.fr"></label><label>Type de demande<select name="type" required><option value="suggestion">Suggestion</option><option value="bug">Bug</option><option value="report">Report de joueur</option></select></label></div>
-<label>Objet de la demande<input name="subject" required maxlength="140" placeholder="Résume ta demande en quelques mots"></label>
-<label>Suggestion / description<textarea name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Explique-nous tout ici…"></textarea></label>
-<p class="hint">Évite de partager des informations personnelles sensibles. Pour un report, reste factuel et respectueux.</p>
-<button class="button" type="submit">Envoyer la demande <span>→</span></button><p id="form-status" class="status" role="status"></p></form></section>
-<footer>Fait pour la communauté Discord · <a href="staff.html">Voir l'équipe</a></footer></main><script src="config.js"></script><script src="app.js"></script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <title>Nexus Community — Centre de demandes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="logo">N</span> NEXUS <span class="brand-sub">COMMUNITY</span></a>
+    <nav><a class="active" href="index.html">Accueil</a><a href="staff.html">Équipe</a><a href="panel.html">Panel staff</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow"><span class="pulse"></span> COMMUNITY SUPPORT SYSTEM</span>
+      <h1>Make it <span>better.</span></h1>
+      <p>Une idée, un bug ou un problème avec un joueur ? Transmets ta demande à notre équipe. Chaque retour aide la communauté à évoluer.</p>
+      <div class="hero-tags"><span>✦ Suggestions</span><span>⌘ Signalements</span><span>◈ Support</span></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><span class="eyebrow">NOUVEAU TICKET</span><h2>Créer une demande</h2></div>
+        <span class="pill"><span class="pulse"></span> Système actif</span>
+      </div>
+      <form id="request-form">
+        <div class="grid">
+          <label>Ton e-mail ou pseudo<input name="contact" required maxlength="120" placeholder="Discord ou adresse e-mail"></label>
+          <label>Catégorie
+            <select name="type" required>
+              <option value="suggestion">Suggestion</option>
+              <option value="bug">Signaler un bug</option>
+              <option value="report">Report un joueur</option>
+            </select>
+          </label>
+        </div>
+        <label>Objet<input name="subject" required minlength="2" maxlength="150" placeholder="Le sujet de ta demande"></label>
+        <label>Description<textarea name="message" required minlength="5" maxlength="5000" rows="6" placeholder="Décris ta demande avec le plus de détails utiles possible…"></textarea></label>
+        <p class="hint">Ne partage pas de mot de passe ni d'informations personnelles sensibles. Pour un signalement, décris uniquement les faits.</p>
+        <button class="button" type="submit">Envoyer la demande <span>↗</span></button>
+        <p id="form-status" class="status" role="status"></p>
+      </form>
+    </section>
+    <footer>Conçu pour la communauté · <a href="staff.html">Découvrir l'équipe</a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
