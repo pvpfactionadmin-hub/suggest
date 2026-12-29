@@ -1,41 +1,42 @@
-# Centre de demandes Discord
+# Nexus Community — demandes Discord
 
-Site statique compatible GitHub Pages + API Cloudflare Workers + base Cloudflare D1 (SQLite).
+Site statique hébergé sur GitHub Pages et connecté directement à Supabase.
 
-## 1. Publier le site sur GitHub Pages
-1. Dans le dépôt **Settings → Pages**, choisis **Deploy from a branch**.
-2. Sélectionne la branche `main` et le dossier `/ (root)`, puis Save.
-3. Le site sera publié à l'adresse `https://pvpfactionadmin-hub.github.io/suggest/`.
+## Architecture
 
-Les pages HTML, CSS et JavaScript du site sont déjà à la racine du dépôt.
+- GitHub Pages : hébergement des pages HTML/CSS/JS.
+- Supabase : base PostgreSQL, Row Level Security (RLS) et authentification du staff.
+- Aucun serveur Cloudflare ni Worker n'est nécessaire.
 
-## 2. Créer la base SQLite avec Cloudflare D1
-Dans un terminal avec Wrangler installé et connecté :
-```bash
-cd worker
-npx wrangler d1 create discord-feedback
-```
-Copie le `database_id` retourné dans `wrangler.toml`, à la place de `REMPLACE_PAR_TON_DATABASE_ID`.
-Puis initialise la table :
-```bash
-npx wrangler d1 execute discord-feedback --remote --file=schema.sql
-```
+## Fichiers principaux
 
-## 3. Déployer l'API
-Depuis le dossier `worker`, définis le secret staff (ne le mets jamais dans le dépôt) :
-```bash
-npx wrangler secret put ADMIN_TOKEN
-```
-Choisis une longue clé aléatoire et conserve-la pour te connecter au panel.
-Déploie :
-```bash
-npx wrangler deploy
-```
-Dans les paramètres du Worker, ajoute la variable d'environnement `ALLOWED_ORIGIN` avec l'origine GitHub Pages : `https://pvpfactionadmin-hub.github.io`.
-Copie l'URL du Worker dans le fichier `config.js` à la racine du dépôt (sans slash final), à la place de `https://TON-WORKER.TON-COMPTE.workers.dev`.
+- `index.html` : formulaire public.
+- `staff.html` : présentation de Kriby et bonjour7858.
+- `panel.html` : panel staff.
+- `config.js` : URL Supabase et clé publishable.
+- `app.js` : envoi des demandes.
+- `panel.js` : connexion staff, lecture et mise à jour des demandes.
+- `style.css` : thème futuriste sombre.
 
-## 4. Sécurité
-- Le token staff est vérifié côté Worker et n'est jamais stocké dans le JavaScript public.
-- Les demandes sont validées côté serveur et les réponses sont affichées comme texte.
-- Ne publie jamais `ADMIN_TOKEN` ni un mot de passe dans le dépôt.
-- GitHub Pages ne peut pas exécuter SQLite : D1 est la base SQLite hébergée distante.
+## Configuration Supabase
+
+Le site utilise la table `public.requests` avec les colonnes :
+
+`id`, `type`, `contact`, `subject`, `message`, `status`, `reply`, `created_at`, `updated_at`.
+
+L'adresse e-mail de connexion staff est fixée dans `config.js` à `staff@suggest.fr`. Le mot de passe n'est jamais stocké dans GitHub : il est géré par Supabase Auth.
+
+Dans Supabase :
+1. Créer un utilisateur Auth avec l'e-mail `staff@suggest.fr` et le mot de passe choisi.
+2. Désactiver les inscriptions publiques.
+3. Activer RLS sur `public.requests`.
+4. Appliquer les politiques SQL qui autorisent l'insertion aux visiteurs et la lecture/modification uniquement à l'utilisateur staff.
+5. Garder la clé publishable dans `config.js`; ne jamais exposer une clé secret/service role.
+
+## GitHub Pages
+
+Dans Settings → Pages, sélectionner la branche `main` et le dossier `/ (root)`.
+
+URL attendue : https://pvpfactionadmin-hub.github.io/suggest/
+
+Après chaque commit sur `main`, GitHub Pages republie automatiquement le site.
