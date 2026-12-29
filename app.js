@@ -1,3 +1,38 @@
-const form=document.querySelector("#request-form");
-form?.addEventListener("submit",async e=>{e.preventDefault();const status=document.querySelector("#form-status"),button=form.querySelector("button");button.disabled=true;status.textContent="Envoi en cours…";
-const data=Object.fromEntries(new FormData(form));try{const r=await fetch(`${APP_CONFIG.API_BASE}/api/requests`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const out=await r.json();if(!r.ok)throw Error(out.error||"Envoi impossible.");form.reset();status.textContent="✓ Demande envoyée ! Merci pour ta contribution.";status.className="status success";}catch(err){status.textContent=`Erreur : ${err.message}. Vérifie la configuration du serveur.`;status.className="status error";}finally{button.disabled=false;}});
+const form = document.querySelector("#request-form");
+const supabaseClient = window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
+
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const status = document.querySelector("#form-status");
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form));
+
+  button.disabled = true;
+  status.textContent = "Transmission en cours…";
+  status.className = "status";
+
+  try {
+    const { error } = await supabaseClient.from("requests").insert({
+      type: data.type,
+      contact: data.contact.trim(),
+      subject: data.subject.trim(),
+      message: data.message.trim()
+    });
+
+    if (error) throw error;
+
+    form.reset();
+    status.textContent = "Demande envoyée. Merci pour ta contribution !";
+    status.className = "status success";
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Envoi impossible. Vérifie la configuration Supabase et réessaie.";
+    status.className = "status error";
+  } finally {
+    button.disabled = false;
+  }
+});
