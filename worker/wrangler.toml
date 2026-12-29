@@ -1,0 +1,8 @@
+name = "discord-feedback-api"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "discord-feedback"
+database_id = "REMPLACE_PAR_TON_DATABASE_ID"
