@@ -90,8 +90,9 @@ GRANT INSERT ON public.requests TO anon, authenticated;
 GRANT SELECT, UPDATE ON public.requests TO authenticated;
 
 DO $
-DECLARE policy_row record;
-DECLARE sequence_name text;
+DECLARE
+  policy_row record;
+  sequence_name text;
 BEGIN
   FOR policy_row IN
     SELECT policyname FROM pg_policies
