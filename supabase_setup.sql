@@ -83,8 +83,38 @@ INSERT INTO public.staff_members (display_name, role, bio, sort_order)
 SELECT 'bonjour7858', 'Admin', 'Veille au bon fonctionnement du QG.', 2
 WHERE NOT EXISTS (SELECT 1 FROM public.staff_members WHERE display_name = 'bonjour7858');
 
--- Vérifier que les demandes restent insérables par les visiteurs.
+-- Sécuriser et configurer les demandes existantes.
+ALTER TABLE public.requests ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.requests FROM anon, authenticated;
 GRANT INSERT ON public.requests TO anon, authenticated;
-DROP POLICY IF EXISTS "Public can submit requests" ON public.requests;
-CREATE POLICY "Public can submit requests" ON public.requests
-FOR INSERT TO anon, authenticated WITH CHECK (true);
+GRANT SELECT, UPDATE ON public.requests TO authenticated;
+
+DO $
+DECLARE policy_row record;
+DECLARE sequence_name text;
+BEGIN
+  FOR policy_row IN
+    SELECT policyname FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'requests'
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.requests', policy_row.policyname);
+  END LOOP;
+
+  sequence_name := pg_get_serial_sequence('public.requests', 'id');
+  IF sequence_name IS NOT NULL THEN
+    EXECUTE format('GRANT USAGE, SELECT ON SEQUENCE %s TO anon, authenticated', sequence_name);
+  END IF;
+END $;
+
+CREATE POLICY "Public can submit requests"
+ON public.requests FOR INSERT TO anon, authenticated
+WITH CHECK (true);
+
+CREATE POLICY "Only staff can read requests"
+ON public.requests FOR SELECT TO authenticated
+USING ((auth.jwt()->>'email') = 'staff@suggest.fr');
+
+CREATE POLICY "Only staff can update requests"
+ON public.requests FOR UPDATE TO authenticated
+USING ((auth.jwt()->>'email') = 'staff@suggest.fr')
+WITH CHECK ((auth.jwt()->>'email') = 'staff@suggest.fr');
