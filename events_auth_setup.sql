@@ -27,6 +27,7 @@ ALTER TABLE public.event_entries ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.community_events, public.event_entries FROM anon, authenticated;
 GRANT SELECT ON public.community_events TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.community_events TO authenticated;
 GRANT SELECT, INSERT ON public.event_entries TO authenticated;
 
 DROP POLICY IF EXISTS "Anyone can view published events" ON public.community_events;
