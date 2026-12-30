@@ -1,51 +1,18 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#20202a">
-  <title>Espace staff — Le QG</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>Espace équipe — Le QG</title><link rel="stylesheet" href="style.css"></head>
 <body>
-  <header class="top">
-    <a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a>
-    <nav><a href="index.html">Accueil</a><a href="staff.html">L'équipe</a><a class="active" href="panel.html">Espace staff</a></nav>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow"><span class="pulse"></span> COIN PRIVÉ DU STAFF</span>
-      <h1>Le QG <span>du staff.</span></h1>
-      <p>Retrouve les messages de la communauté, réponds et tiens chacun au courant.</p>
-    </section>
-    <section class="card panel-card">
-      <div id="login-area">
-        <div class="card-head"><div><span class="eyebrow">ACCÈS RÉSERVÉ</span><h2>Connexion staff</h2></div><span class="pill">Privé</span></div>
-        <label>Mot de passe partagé
-          <input id="admin-password" type="password" autocomplete="current-password" placeholder="Mot de passe staff">
-        </label>
-        <button id="login" class="button" type="button">Entrer dans le QG <span>→</span></button>
-        <p id="login-status" class="status" role="status"></p>
-      </div>
-      <div id="dashboard" hidden>
-        <div class="card-head"><div><span class="eyebrow">BOÎTE DE RÉCEPTION</span><h2>Messages reçus</h2></div><button id="logout" class="button secondary" type="button">Déconnexion</button></div>
-        <div class="toolbar">
-          <select id="filter">
-            <option value="all">Tous les messages</option>
-            <option value="pending">Nouveaux</option>
-            <option value="in_progress">En cours</option>
-            <option value="resolved">Résolus</option>
-            <option value="rejected">Refusés</option>
-          </select>
-          <button id="refresh" class="button secondary" type="button">Actualiser</button>
-        </div>
-        <div id="requests" class="requests"></div>
-      </div>
-    </section>
-    <footer><a href="index.html">← Retour à l'accueil</a></footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="panel.js"></script>
-</body>
-</html>
+<header class="top"><a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a><nav><a href="index.html">Accueil</a><a href="staff.html">L'équipe</a><a class="active" href="panel.html">Espace équipe</a></nav></header>
+<main class="wrap panel-wrap">
+<section class="hero"><span class="eyebrow">ESPACE PRIVÉ</span><h1>Le QG de <span>l'équipe.</span></h1><p>Demandes, équipe et suivi : tout au même endroit pour garder la communauté bien organisée.</p></section>
+<section class="card">
+<div id="login-area"><span class="eyebrow">ACCÈS ÉQUIPE</span><h2>Content de te revoir !</h2><label>Mot de passe staff<input id="admin-password" type="password" autocomplete="current-password" placeholder="Mot de passe partagé"></label><button id="login" class="button">Se connecter</button><p id="login-status" class="status" role="status"></p></div>
+<div id="dashboard" hidden>
+<div class="panel-top"><div><span class="eyebrow">TABLEAU DE BORD</span><h2>Gestion du QG</h2></div><button id="logout" class="button secondary">Déconnexion</button></div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="requests">📬 Messages</button><button class="tab" data-tab="team">👥 Équipe</button><button class="tab" data-tab="sanctions">📋 Sanctions</button><button class="tab" data-tab="notes">🗂️ Infos internes</button></div>
+<section class="tab-panel" id="tab-requests"><div class="toolbar"><select id="filter"><option value="all">Tous les messages</option><option value="pending">Nouveaux</option><option value="in_progress">En cours</option><option value="resolved">Résolus</option><option value="rejected">Refusés</option></select><button id="refresh" class="button secondary">Actualiser</button></div><div id="requests" class="requests"></div></section>
+<section class="tab-panel" id="tab-team" hidden><div class="section-head"><div><h2>Les membres de l'équipe</h2><p class="hint">Ajoute un membre, son rôle et sa photo en quelques instants.</p></div></div>
+<form id="staff-form" class="mini-form"><label>Pseudo / nom<input name="display_name" required maxlength="80" placeholder="Ex. Alex"></label><label>Rôle<input name="role" required maxlength="80" placeholder="Modérateur, Admin…"></label><label>Petite présentation<input name="bio" maxlength="240" placeholder="Quelques mots (facultatif)"></label><label>Photo depuis ton ordinateur<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="button">＋ Ajouter à l'équipe</button><p class="status" id="staff-status"></p></form><div id="staff-list" class="manage-list"></div></section>
+<section class="tab-panel" id="tab-sanctions" hidden><h2>Suivi des sanctions</h2><p class="hint">Registre interne pour garder une trace claire des décisions. Note les faits, la mesure et sa durée.</p><form id="sanction-form" class="mini-form"><label>Joueur concerné<input name="player" required maxlength="100" placeholder="Pseudo du joueur"></label><label>Sanction<select name="kind"><option>Avertissement</option><option>Mute</option><option>Exclusion temporaire</option><option>Bannissement</option><option>Autre</option></select></label><label>Motif<textarea name="reason" required maxlength="2000" rows="3" placeholder="Motif factuel"></textarea></label><div class="grid"><label>Date de fin (facultatif)<input name="ends_at" type="date"></label><label>Référence / preuve (facultatif)<input name="reference" maxlength="250" placeholder="Lien ou identifiant"></label></div><button class="button">＋ Enregistrer la sanction</button><p class="status" id="sanction-status"></p></form><div id="sanctions-list" class="manage-list"></div></section>
+<section class="tab-panel" id="tab-notes" hidden><h2>Infos internes</h2><p class="hint">Notes d'organisation visibles uniquement dans l'espace équipe.</p><form id="note-form" class="mini-form"><label>Titre<input name="title" required maxlength="120" placeholder="Ex. Organisation de la semaine"></label><label>Information<textarea name="body" required maxlength="5000" rows="4" placeholder="Note pour l'équipe…"></textarea></label><button class="button">＋ Enregistrer l'info</button><p class="status" id="note-status"></p></form><div id="notes-list" class="manage-list"></div></section>
+</div></section><footer><a href="index.html">← Retour au site public</a></footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="panel.js"></script></body></html>
