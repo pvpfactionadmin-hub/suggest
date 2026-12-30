@@ -3,39 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080b18">
-  <title>Panel staff — Nexus</title>
+  <meta name="theme-color" content="#20202a">
+  <title>Espace staff — Le QG</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html"><span class="logo">N</span> NEXUS <span class="brand-sub">COMMUNITY</span></a>
-    <nav><a href="index.html">Accueil</a><a href="staff.html">Équipe</a><a class="active" href="panel.html">Panel staff</a></nav>
+    <a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a>
+    <nav><a href="index.html">Accueil</a><a href="staff.html">L'équipe</a><a class="active" href="panel.html">Espace staff</a></nav>
   </header>
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow"><span class="pulse"></span> ESPACE SÉCURISÉ · STAFF ONLY</span>
-      <h1>Control <span>Center.</span></h1>
-      <p>Centralise les demandes de la communauté, réponds aux membres et suis leur traitement.</p>
+      <span class="eyebrow"><span class="pulse"></span> COIN PRIVÉ DU STAFF</span>
+      <h1>Le QG <span>du staff.</span></h1>
+      <p>Retrouve les messages de la communauté, réponds et tiens chacun au courant.</p>
     </section>
     <section class="card panel-card">
       <div id="login-area">
-        <div class="card-head"><div><span class="eyebrow">AUTHENTIFICATION</span><h2>Connexion staff</h2></div><span class="pill">Accès privé</span></div>
+        <div class="card-head"><div><span class="eyebrow">ACCÈS RÉSERVÉ</span><h2>Connexion staff</h2></div><span class="pill">Privé</span></div>
         <label>Mot de passe partagé
-          <input id="admin-password" type="password" autocomplete="current-password" placeholder="Entre le mot de passe staff">
+          <input id="admin-password" type="password" autocomplete="current-password" placeholder="Mot de passe staff">
         </label>
-        <button id="login" class="button" type="button">Se connecter <span>→</span></button>
+        <button id="login" class="button" type="button">Entrer dans le QG <span>→</span></button>
         <p id="login-status" class="status" role="status"></p>
       </div>
       <div id="dashboard" hidden>
-        <div class="card-head"><div><span class="eyebrow">TABLEAU DE BORD</span><h2>Demandes reçues</h2></div><button id="logout" class="button secondary" type="button">Déconnexion</button></div>
+        <div class="card-head"><div><span class="eyebrow">BOÎTE DE RÉCEPTION</span><h2>Messages reçus</h2></div><button id="logout" class="button secondary" type="button">Déconnexion</button></div>
         <div class="toolbar">
           <select id="filter">
-            <option value="all">Toutes les demandes</option>
-            <option value="pending">Nouvelles</option>
+            <option value="all">Tous les messages</option>
+            <option value="pending">Nouveaux</option>
             <option value="in_progress">En cours</option>
-            <option value="resolved">Résolues</option>
-            <option value="rejected">Refusées</option>
+            <option value="resolved">Résolus</option>
+            <option value="rejected">Refusés</option>
           </select>
           <button id="refresh" class="button secondary" type="button">Actualiser</button>
         </div>
