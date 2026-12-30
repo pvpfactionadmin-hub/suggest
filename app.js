@@ -1,38 +1,12 @@
-const form = document.querySelector("#request-form");
-const supabaseClient = window.supabase.createClient(
-  window.SUPABASE_URL,
-  window.SUPABASE_PUBLISHABLE_KEY
-);
-
-form?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const status = document.querySelector("#form-status");
-  const button = form.querySelector('button[type="submit"]');
-  const data = Object.fromEntries(new FormData(form));
-
-  button.disabled = true;
-  status.textContent = "Transmission en cours…";
-  status.className = "status";
-
-  try {
-    const { error } = await supabaseClient.from("requests").insert({
-      type: data.type,
-      contact: data.contact.trim(),
-      subject: data.subject.trim(),
-      message: data.message.trim()
-    });
-
-    if (error) throw error;
-
-    form.reset();
-    status.textContent = "Demande envoyée. Merci pour ta contribution !";
-    status.className = "status success";
-  } catch (error) {
-    console.error(error);
-    status.textContent = "Envoi impossible. Vérifie la configuration Supabase et réessaie.";
-    status.className = "status error";
-  } finally {
-    button.disabled = false;
-  }
-});
+const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);let authMode="login",currentUser=null;
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function openAccount(mode="login"){authMode=mode;$("#account-modal").hidden=false;setAuthMode(mode);$("#auth-status").textContent=""}
+function closeAccount(){$("#account-modal").hidden=true}
+function setAuthMode(mode){authMode=mode;document.querySelectorAll(".auth-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("#auth-submit").textContent=mode==="login"?"Se connecter":"Créer mon compte";$("#account-title").textContent=mode==="login"?"Content de te revoir.":"Bienvenue au QG."}
+$("#account-open").onclick=()=>openAccount();$("#account-logout").onclick=async()=>{await db.auth.signOut()};document.querySelectorAll("[data-close]").forEach(x=>x.onclick=closeAccount);document.querySelectorAll(".auth-tab").forEach(x=>x.onclick=()=>setAuthMode(x.dataset.mode));$("#menu-toggle").onclick=()=>document.querySelector(".site-header nav").classList.toggle("nav-open");
+async function updateAccount(session){currentUser=session?.user||null;$("#account-label").textContent=currentUser?currentUser.email:"Pas connecté";$("#account-open").hidden=!!currentUser;$("#account-logout").hidden=!currentUser;renderEvents()}
+db.auth.onAuthStateChange((_event,session)=>updateAccount(session));db.auth.getSession().then(({data})=>updateAccount(data.session));
+$("#auth-form").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget)),status=$("#auth-status"),button=$("#auth-submit");button.disabled=true;status.textContent="Un instant…";try{let result;if(authMode==="signup")result=await db.auth.signUp({email:d.email.trim(),password:d.password});else result=await db.auth.signInWithPassword({email:d.email.trim(),password:d.password});if(result.error)throw result.error;if(authMode==="signup"&&!result.data.session){status.textContent="Compte créé ! Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.";return}closeAccount();e.currentTarget.reset()}catch(err){status.textContent=err.message||"Connexion impossible."}finally{button.disabled=false}};
+$("#request-form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f)),status=$("#form-status"),button=f.querySelector("button");button.disabled=true;status.textContent="Envoi…";status.className="status";try{const {error}=await db.from("requests").insert({type:d.type,contact:d.contact.trim(),subject:d.subject.trim(),message:d.message.trim()});if(error)throw error;f.reset();status.textContent="Message envoyé, merci !";status.className="status success"}catch(err){status.textContent="Envoi impossible. Réessaie dans un instant.";status.className="status error"}finally{button.disabled=false}};
+async function renderEvents(){const host=$("#events-list");host.replaceChildren(node("p","empty","Chargement…"));const {data,error}=await db.from("community_events").select("*").eq("published",true).order("starts_at",{ascending:true});host.replaceChildren();if(error||!data?.length){host.append(node("p","empty","Pas d'événement annoncé pour le moment. Repasse bientôt !"));return}for(const event of data){const card=node("article","event-card"),date=new Date(event.starts_at),dateBox=node("div","event-date");dateBox.append(node("strong","",date.toLocaleDateString("fr-FR",{day:"2-digit"})),node("span","",date.toLocaleDateString("fr-FR",{month:"short"})));const body=node("div","event-body"),kind=node("span","event-kind",event.kind||"Événement");body.append(kind,node("h3","",event.title),node("p","",event.description||""),node("p","event-meta",date.toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})+(event.location?" · "+event.location:"")));const button=node("button","btn btn-small",event.kind?.toLowerCase().includes("give")?"Participer":"Je participe");button.onclick=async()=>{if(!currentUser){openAccount("login");$("#auth-status").textContent="Connecte-toi pour participer.";return}button.disabled=true;const {error}=await db.from("event_entries").insert({event_id:event.id,user_id:currentUser.id});if(error&&error.code==="23505")button.textContent="Déjà inscrit";else if(error){button.disabled=false;alert("Inscription impossible. Réessaie.");return}else button.textContent="Inscription confirmée ✓"};body.append(button);card.append(dateBox,body);host.append(card);if(currentUser){const {data:entry}=await db.from("event_entries").select("id").eq("event_id",event.id).eq("user_id",currentUser.id).maybeSingle();if(entry){button.textContent="Déjà inscrit";button.disabled=true}}}}
