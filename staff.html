@@ -1,28 +1,7 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#20202a">
-  <title>L'équipe — Le QG</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="top">
-    <a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a>
-    <nav><a href="index.html">Accueil</a><a class="active" href="staff.html">L'équipe</a><a href="panel.html">Espace staff</a></nav>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow"><span class="pulse"></span> LES PERSONNES DU QG</span>
-      <h1>Une équipe <span>à l'écoute.</span></h1>
-      <p>On est là pour lire vos retours, vous aider et faire grandir la communauté ensemble.</p>
-    </section>
-    <section class="staff-grid">
-      <article class="staff-card"><div class="avatar">K</div><h2>Kriby</h2><span class="role">Kirby</span><p class="meta">Toujours partant pour faire avancer la communauté.</p></article>
-      <article class="staff-card"><div class="avatar">B</div><h2>bonjour7858</h2><span class="role role-admin">Admin</span><p class="meta">Veille au bon fonctionnement du QG.</p></article>
-    </section>
-    <footer><a href="index.html">← Retour à l'accueil</a></footer>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>Notre équipe — Le QG</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a><nav><a href="index.html">Accueil</a><a class="active" href="staff.html">L'équipe</a><a href="panel.html">Espace équipe</a></nav></header>
+<main class="wrap"><section class="hero"><span class="eyebrow">LES VISAGES DU QG</span><h1>Une équipe <span>à l'écoute.</span></h1><p>Voici les personnes qui prennent soin de la communauté et font avancer les choses avec vous.</p></section><section id="staff-grid" class="staff-grid"><p class="empty">Chargement de l'équipe…</p></section><footer>Une question ? <a href="index.html">Écris-nous depuis l'accueil.</a></footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY),host=document.querySelector("#staff-grid");
+(async()=>{const {data,error}=await db.from("staff_members").select("display_name,role,bio,avatar_url").eq("active",true).order("sort_order").order("display_name");host.replaceChildren();if(error||!data?.length){host.innerHTML='<p class="empty">L’équipe sera bientôt présentée ici.</p>';return}for(const m of data){const card=document.createElement("article");card.className="staff-card";const avatar=m.avatar_url?document.createElement("img"):document.createElement("div");avatar.className="avatar";if(m.avatar_url){avatar.src=m.avatar_url;avatar.alt="Photo de "+m.display_name}else avatar.textContent=(m.display_name||"?").slice(0,1).toUpperCase();const name=document.createElement("h2");name.textContent=m.display_name;const role=document.createElement("span");role.className="role";role.textContent=m.role;const bio=document.createElement("p");bio.className="meta";bio.textContent=m.bio||"";card.append(avatar,name,role,bio);host.append(card)}})();
+</script></body></html>
