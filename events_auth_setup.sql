@@ -1,7 +1,3 @@
--- LE QG : comptes membres + événements / giveaways
--- À exécuter dans Supabase > SQL Editor.
--- Les utilisateurs créent leur compte avec Supabase Auth (email + mot de passe).
--- Aucun mot de passe n'est stocké dans ces tables.
 
 CREATE TABLE IF NOT EXISTS public.community_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -66,9 +62,3 @@ WITH CHECK (
     WHERE e.id = event_id AND e.published = true
   )
 );
-
--- Les inscriptions ne sont visibles que par leur propriétaire et le staff.
--- Les événements sont publics uniquement lorsqu'ils sont publiés.
-
--- IMPORTANT : dans Authentication > Settings, active les inscriptions
--- (Allow new users to sign up). Tu peux garder la confirmation d'e-mail activée.
