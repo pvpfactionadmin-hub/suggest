@@ -1,6 +1,3 @@
--- LE QG : configuration complémentaire Supabase
--- À exécuter une seule fois dans Supabase > SQL Editor.
--- Le compte staff@suggest.fr doit déjà exister dans Authentication > Users.
 
 CREATE TABLE IF NOT EXISTS public.staff_members (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -54,8 +51,6 @@ DROP POLICY IF EXISTS "Staff can manage sanctions" ON public.sanctions;
 CREATE POLICY "Staff can manage sanctions" ON public.sanctions
 FOR ALL TO authenticated USING ((auth.jwt()->>'email') = 'staff@suggest.fr')
 WITH CHECK ((auth.jwt()->>'email') = 'staff@suggest.fr');
-
--- Photos de profil : lecture publique, écriture réservée au compte staff.
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('staff-avatars', 'staff-avatars', true, 3145728, ARRAY['image/png','image/jpeg','image/webp'])
 ON CONFLICT (id) DO UPDATE SET public = true, file_size_limit = 3145728,
@@ -74,16 +69,12 @@ WITH CHECK (bucket_id = 'staff-avatars' AND (auth.jwt()->>'email') = 'staff@sugg
 DROP POLICY IF EXISTS "Staff can delete avatars" ON storage.objects;
 CREATE POLICY "Staff can delete avatars" ON storage.objects
 FOR DELETE TO authenticated USING (bucket_id = 'staff-avatars' AND (auth.jwt()->>'email') = 'staff@suggest.fr');
-
--- Préremplissage des deux membres déjà présents. Pas de doublons si relancé.
 INSERT INTO public.staff_members (display_name, role, bio, sort_order)
 SELECT 'Kriby', 'Kirby', 'Toujours partant pour faire avancer la communauté.', 1
 WHERE NOT EXISTS (SELECT 1 FROM public.staff_members WHERE display_name = 'Kriby');
 INSERT INTO public.staff_members (display_name, role, bio, sort_order)
 SELECT 'bonjour7858', 'Admin', 'Veille au bon fonctionnement du QG.', 2
 WHERE NOT EXISTS (SELECT 1 FROM public.staff_members WHERE display_name = 'bonjour7858');
-
--- Sécuriser et configurer les demandes existantes.
 ALTER TABLE public.requests ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.requests FROM anon, authenticated;
 GRANT INSERT ON public.requests TO anon, authenticated;
