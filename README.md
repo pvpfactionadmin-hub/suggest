@@ -1,4 +1,4 @@
-# Le QG — site communautaire
+# DreamWorld — site communautaire
 
 Site public de la communauté, hébergé sur GitHub Pages et connecté à Supabase.
 
