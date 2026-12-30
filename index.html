@@ -3,46 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080b18">
-  <title>Nexus Community — Centre de demandes</title>
+  <meta name="theme-color" content="#20202a">
+  <title>Le QG — La communauté, ensemble</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html"><span class="logo">N</span> NEXUS <span class="brand-sub">COMMUNITY</span></a>
-    <nav><a class="active" href="index.html">Accueil</a><a href="staff.html">Équipe</a><a href="panel.html">Panel staff</a></nav>
+    <a class="brand" href="index.html"><span class="logo">Q</span><span>LE QG <small>COMMUNAUTÉ</small></span></a>
+    <nav><a class="active" href="index.html">Accueil</a><a href="staff.html">L'équipe</a><a href="panel.html">Espace staff</a></nav>
   </header>
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow"><span class="pulse"></span> COMMUNITY SUPPORT SYSTEM</span>
-      <h1>Make it <span>better.</span></h1>
-      <p>Une idée, un bug ou un problème avec un joueur ? Transmets ta demande à notre équipe. Chaque retour aide la communauté à évoluer.</p>
-      <div class="hero-tags"><span>✦ Suggestions</span><span>⌘ Signalements</span><span>◈ Support</span></div>
+      <span class="eyebrow"><span class="pulse"></span> BIENVENUE AU QG</span>
+      <h1>La commu avance <span>avec toi.</span></h1>
+      <p>Une idée à partager ? Un bug à signaler ? Besoin d'aide ou envie de signaler un souci ? C'est juste ici. On regarde chaque message avec attention.</p>
+      <div class="hero-tags"><span>💡 Une idée</span><span>🛠️ Un bug</span><span>🤝 Un coup de main</span></div>
     </section>
     <section class="card">
       <div class="card-head">
-        <div><span class="eyebrow">NOUVEAU TICKET</span><h2>Créer une demande</h2></div>
-        <span class="pill"><span class="pulse"></span> Système actif</span>
+        <div><span class="eyebrow">ON T'ÉCOUTE</span><h2>Déposer un message</h2></div>
+        <span class="pill"><span class="pulse"></span> Boîte ouverte</span>
       </div>
       <form id="request-form">
         <div class="grid">
-          <label>Ton e-mail ou pseudo<input name="contact" required maxlength="120" placeholder="Discord ou adresse e-mail"></label>
-          <label>Catégorie
+          <label>Ton pseudo ou e-mail<input name="contact" required maxlength="120" placeholder="Ton pseudo Discord, par exemple"></label>
+          <label>De quoi s'agit-il ?
             <select name="type" required>
-              <option value="suggestion">Suggestion</option>
-              <option value="bug">Signaler un bug</option>
-              <option value="report">Report un joueur</option>
+              <option value="suggestion">💡 J'ai une idée</option>
+              <option value="bug">🛠️ J'ai trouvé un bug</option>
+              <option value="report">🚩 Je signale un joueur</option>
             </select>
           </label>
         </div>
-        <label>Objet<input name="subject" required minlength="2" maxlength="150" placeholder="Le sujet de ta demande"></label>
-        <label>Description<textarea name="message" required minlength="5" maxlength="5000" rows="6" placeholder="Décris ta demande avec le plus de détails utiles possible…"></textarea></label>
-        <p class="hint">Ne partage pas de mot de passe ni d'informations personnelles sensibles. Pour un signalement, décris uniquement les faits.</p>
-        <button class="button" type="submit">Envoyer la demande <span>↗</span></button>
+        <label>Le sujet<input name="subject" required minlength="2" maxlength="150" placeholder="En quelques mots…"></label>
+        <label>Raconte-nous<textarea name="message" required minlength="5" maxlength="5000" rows="6" placeholder="Explique-nous tranquillement ce qu'il se passe. Plus il y a de détails utiles, mieux c'est !"></textarea></label>
+        <p class="hint">Petit rappel : ne partage jamais de mot de passe ni d'informations personnelles sensibles. Pour un signalement, reste factuel et respectueux.</p>
+        <button class="button" type="submit">Envoyer mon message <span>→</span></button>
         <p id="form-status" class="status" role="status"></p>
       </form>
     </section>
-    <footer>Conçu pour la communauté · <a href="staff.html">Découvrir l'équipe</a></footer>
+    <footer>Fait avec soin pour la communauté · <a href="staff.html">Qui sommes-nous ?</a></footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
