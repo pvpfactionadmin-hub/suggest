@@ -30,3 +30,13 @@ Les tables internes et les écritures sur les profils d'équipe sont protégées
 GitHub Pages doit être configuré sur la branche `main`, dossier `/ (root)`.
 
 Site : https://pvpfactionadmin-hub.github.io/suggest/
+
+
+## Comptes membres et événements
+
+- Le site public permet de créer un compte avec une adresse e-mail et un mot de passe via Supabase Auth.
+- Les comptes membres servent à s'inscrire aux événements et giveaways gratuits.
+- Le staff conserve son compte séparé : `staff@suggest.fr`.
+- Exécuter `events_auth_setup.sql` dans Supabase SQL Editor pour créer les tables et politiques RLS nécessaires.
+- Dans Supabase > Authentication > Settings, activer `Allow new users to sign up`. La confirmation d'adresse e-mail peut rester activée.
+- Dans le panel staff, l'onglet Événements permet de publier, dépublier et supprimer les rendez-vous.
