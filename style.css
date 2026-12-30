@@ -41,3 +41,21 @@
   }
   .top nav a{padding:8px 11px}
 }
+
+/* Lisibilité et respiration de la page d’accueil */
+.text-link{display:inline-flex;align-items:center;gap:7px;padding:10px 0;font-size:15px;font-weight:700;border-bottom-width:2px}
+.welcome-actions{gap:28px;margin-top:32px}
+.welcome-note{max-width:440px;margin-top:48px;padding:13px 16px;border-left-width:3px;background:#f0eee6;font-size:14px;line-height:1.7}
+.intro-strip{padding-top:32px;padding-bottom:32px;gap:38px}
+.intro-strip div{gap:8px}
+.intro-strip span{font-size:14px;line-height:1.65;color:#59645b}
+.section-title{gap:48px;margin-bottom:34px}
+.section-title>p{font-size:15px;line-height:1.75;color:#59645b}
+.content-section{padding-top:88px;padding-bottom:88px}
+.contact-section{padding-top:72px}
+.paper-form{padding:32px;max-width:790px}
+.paper-form label{font-size:14px;margin:18px 0}
+.form-help,.muted,.hint{font-size:13px;line-height:1.7}
+.login-hint{margin:0 0 18px;color:var(--muted);font-size:14px}
+.request-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.content-section{padding-top:62px;padding-bottom:62px}.paper-form{padding:20px}.intro-strip{gap:20px}}
