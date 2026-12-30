@@ -1,42 +1,32 @@
-# Nexus Community — demandes Discord
+# Le QG — site communautaire
 
-Site statique hébergé sur GitHub Pages et connecté directement à Supabase.
+Site public de la communauté, hébergé sur GitHub Pages et connecté à Supabase.
 
-## Architecture
+## Pages
 
-- GitHub Pages : hébergement des pages HTML/CSS/JS.
-- Supabase : base PostgreSQL, Row Level Security (RLS) et authentification du staff.
-- Aucun serveur Cloudflare ni Worker n'est nécessaire.
-
-## Fichiers principaux
-
-- `index.html` : formulaire public.
-- `staff.html` : présentation de Kriby et bonjour7858.
-- `panel.html` : panel staff.
-- `config.js` : URL Supabase et clé publishable.
-- `app.js` : envoi des demandes.
-- `panel.js` : connexion staff, lecture et mise à jour des demandes.
-- `style.css` : thème futuriste sombre.
+- `index.html` : espace public pour envoyer une suggestion, un bug ou un signalement.
+- `staff.html` : présentation publique des membres actifs de l'équipe avec leurs avatars.
+- `panel.html` : espace privé pour gérer les demandes, l'équipe, les sanctions et les notes internes.
 
 ## Configuration Supabase
 
-Le site utilise la table `public.requests` avec les colonnes :
+1. Dans Supabase > Authentication > Users, créer ou vérifier le compte `staff@suggest.fr`.
+2. Dans SQL Editor, exécuter une fois le contenu de `supabase_setup.sql`.
+3. Le script crée les tables `staff_members`, `staff_notes` et `sanctions`, configure leurs politiques RLS et crée le bucket public `staff-avatars`.
+4. Garder les inscriptions publiques désactivées. Le site utilise le compte staff partagé pour l'accès au panel.
+5. Dans `config.js`, seule l'URL du projet et la clé publishable sont exposées. Ne jamais ajouter une clé `service_role` ou `sb_secret` au dépôt.
 
-`id`, `type`, `contact`, `subject`, `message`, `status`, `reply`, `created_at`, `updated_at`.
+## Outils du panel
 
-L'adresse e-mail de connexion staff est fixée dans `config.js` à `staff@suggest.fr`. Le mot de passe n'est jamais stocké dans GitHub : il est géré par Supabase Auth.
+- Messages : lire les demandes, répondre et changer leur statut.
+- Équipe : ajouter un membre, son rôle, sa présentation et une photo (PNG/JPG/WEBP, 3 Mo max), modifier sa présentation, le masquer ou le retirer.
+- Sanctions : enregistrer le joueur, le type, le motif, la date de fin et une référence, puis clôturer ou réactiver une entrée.
+- Infos internes : enregistrer des notes accessibles uniquement au staff.
 
-Dans Supabase :
-1. Créer un utilisateur Auth avec l'e-mail `staff@suggest.fr` et le mot de passe choisi.
-2. Désactiver les inscriptions publiques.
-3. Activer RLS sur `public.requests`.
-4. Appliquer les politiques SQL qui autorisent l'insertion aux visiteurs et la lecture/modification uniquement à l'utilisateur staff.
-5. Garder la clé publishable dans `config.js`; ne jamais exposer une clé secret/service role.
+Les tables internes et les écritures sur les profils d'équipe sont protégées par RLS. Les photos sont publiquement lisibles pour apparaître sur la page équipe, mais seul le compte staff peut les téléverser.
 
-## GitHub Pages
+## Publication
 
-Dans Settings → Pages, sélectionner la branche `main` et le dossier `/ (root)`.
+GitHub Pages doit être configuré sur la branche `main`, dossier `/ (root)`.
 
-URL attendue : https://pvpfactionadmin-hub.github.io/suggest/
-
-Après chaque commit sur `main`, GitHub Pages republie automatiquement le site.
+Site : https://pvpfactionadmin-hub.github.io/suggest/
