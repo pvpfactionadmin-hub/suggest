@@ -1,6 +1,3 @@
--- DreamWorld : rôles staff multi-comptes
--- À exécuter dans Supabase > SQL Editor après le déploiement du panel.
--- Les permissions sont déterminées par l'e-mail authentifié (JWT), jamais par le navigateur.
 
 create or replace function public.current_staff_role()
 returns text
@@ -17,8 +14,6 @@ $$;
 
 revoke all on function public.current_staff_role() from public, anon;
 grant execute on function public.current_staff_role() to authenticated;
-
--- Demandes : admins et modérateurs peuvent lire et traiter ; seuls les admins suppriment.
 grant select, update, delete on public.requests to authenticated;
 revoke update on public.requests from authenticated;
 grant update (status, reply, updated_at) on public.requests to authenticated;
@@ -38,8 +33,6 @@ drop policy if exists "DreamWorld admins delete requests" on public.requests;
 create policy "DreamWorld admins delete requests"
 on public.requests for delete to authenticated
 using (public.current_staff_role() = 'admin');
-
--- Fonctions d'administration : réservées aux administrateurs.
 do $$
 declare t text;
 begin
@@ -53,8 +46,6 @@ begin
 end $$;
 
 grant select, insert, update, delete on public.staff_members, public.sanctions, public.staff_notes, public.community_events to authenticated;
-
--- Photos de l'équipe : lecture publique du bucket, écriture réservée aux admins.
 drop policy if exists "DreamWorld admins upload staff avatars" on storage.objects;
 create policy "DreamWorld admins upload staff avatars"
 on storage.objects for insert to authenticated
@@ -70,6 +61,3 @@ drop policy if exists "DreamWorld admins delete staff avatars" on storage.object
 create policy "DreamWorld admins delete staff avatars"
 on storage.objects for delete to authenticated
 using (bucket_id = 'staff-avatars' and public.current_staff_role() = 'admin');
-
--- Les anciennes règles staff@suggest.fr peuvent rester en place :
--- ces nouvelles règles ajoutent les trois comptes explicitement autorisés ci-dessus.
